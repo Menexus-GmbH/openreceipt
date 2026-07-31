@@ -1,6 +1,6 @@
 {
   "name": "receipt-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "On-chain-anchored transfer receipts: build a receipt, anchor its content CID in a transaction memo, store the JSON anywhere (pluggable), verify forever. Zero dependencies \u2014 browser and Node.",
   "license": "MIT",
   "type": "module",

@@ -35,12 +35,19 @@ The two problems it solves:
 
 The anchor only reproduces if serialization is byte-stable. Rules:
 
-1. Object keys sorted lexicographically (UTF-16 code units), recursively.
+1. Object keys sorted lexicographically by **UTF-16 code units**, recursively.
+   ⚠ This differs from code-point order for supplementary-plane characters
+   (e.g. U+1F600 sorts *before* U+E000 in UTF-16 order, *after* it in
+   code-point order). Languages whose default string sort is by code point
+   (e.g. Python's `sorted()`) MUST sort by the string's UTF-16 encoding —
+   conformance vectors for this trap ship in the test suite.
 2. No insignificant whitespace.
 3. Strings escaped exactly as standard JSON (`JSON.stringify` semantics).
+   Lone surrogates MUST be `\uXXXX`-escaped (never emitted raw); canonical
+   output is therefore always valid UTF-8. `/` is NOT escaped.
 4. Numbers MUST be integers. Floats are forbidden — decimal amounts are
    carried as strings (`"10.5"`).
-5. Bytes are UTF-8.
+5. Bytes are UTF-8 (guaranteed well-formed by rule 3).
 
 ## 4. The anchor (CID)
 
@@ -126,7 +133,27 @@ later without touching chain history.
   the tx id doesn't exist yet when the receipt is hashed.
 * `context`: flow-specific extras; values restricted to JSON scalars.
 
-## 9. Security notes
+## 9. Degraded mode — unanchored issuer receipts
+
+Some payment paths physically cannot carry a memo (e.g. an ERC-20
+`transfer()` submitted through an EVM wallet via a JSON-RPC relay — the relay
+owns the wrapping transaction's memo). For those, an issuer MAY still emit a
+receipt, but it MUST be explicitly marked:
+
+```jsonc
+"context": { "anchored": false, "txRef": "0x…" }
+```
+
+Verification of an unanchored receipt is **weaker and different in kind**:
+integrity cannot be proven from the chain (no anchor); instead, verification
+is (a) the referenced transaction exists with `SUCCESS`, and (b) the
+receipt's `transfer` fields cross-check against the transaction's actual
+on-chain transfer list (§6 optional check 3). UIs MUST render the distinction
+(e.g. "issuer receipt" vs "chain-anchored receipt") and MUST NOT present
+unanchored receipts as tamper-proof. Where the buyer's wallet supports memos
+(e.g. HashPack on Hedera), issuers SHOULD prefer the anchored path.
+
+## 10. Security notes
 
 * **A receipt without its anchoring transaction proves nothing.** The chain
   record — an anchored, `SUCCESS` transaction — is the root of trust.

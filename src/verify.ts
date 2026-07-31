@@ -66,9 +66,15 @@ export interface MirrorVerifyResult extends VerifyResult {
  * Checks 1 + 2 against a Hedera mirror node: fetches the transaction, decodes
  * its memo, and verifies the receipt against it.
  *
- * `transactionId` uses the mirror REST form `shard.realm.num-sss-nnn`.
+ * `transactionId` accepts either form:
+ *  - mirror REST id `shard.realm.num-sss-nnn` (native transfers), or
+ *  - an EVM transaction hash `0x…` (64 hex chars) — resolved via the mirror's
+ *    `/contracts/results/{hash}` to its consensus timestamp, then to the
+ *    wrapping Hedera transaction. (EVM-path payments are only addressable by
+ *    hash from wallets like MetaMask.)
+ *
  * `mirrorBase` defaults to the public mainnet mirror; pass the testnet URL or
- * your own provider as needed. `fetchImpl` is injectable for tests/San
+ * your own provider as needed. `fetchImpl` is injectable for tests/
  * environments without global fetch.
  */
 export async function verifyReceiptOnHedera(
@@ -83,9 +89,35 @@ export async function verifyReceiptOnHedera(
     options?.mirrorBase ?? "https://mainnet-public.mirrornode.hedera.com";
   const fetchImpl = options?.fetchImpl ?? fetch;
 
-  const res = await fetchImpl(
-    `${mirrorBase}/api/v1/transactions/${transactionId}`,
-  );
+  // EVM hash → resolve to the wrapping Hedera transaction's timestamp.
+  let lookupUrl = `${mirrorBase}/api/v1/transactions/${transactionId}`;
+  if (/^0x[0-9a-fA-F]{64}$/.test(transactionId)) {
+    const cr = await fetchImpl(
+      `${mirrorBase}/api/v1/contracts/results/${transactionId}`,
+    );
+    if (!cr.ok) {
+      const computedCid = await cidV1RawSha256(canonicalJsonBytes(receipt));
+      return {
+        ok: false,
+        computedCid,
+        transactionId,
+        reason: `Mirror node contract-result lookup returned HTTP ${cr.status}`,
+      };
+    }
+    const crBody = (await cr.json()) as { timestamp?: string };
+    if (!crBody.timestamp) {
+      const computedCid = await cidV1RawSha256(canonicalJsonBytes(receipt));
+      return {
+        ok: false,
+        computedCid,
+        transactionId,
+        reason: "Contract result carries no consensus timestamp",
+      };
+    }
+    lookupUrl = `${mirrorBase}/api/v1/transactions?timestamp=${crBody.timestamp}`;
+  }
+
+  const res = await fetchImpl(lookupUrl);
   if (!res.ok) {
     const computedCid = await cidV1RawSha256(canonicalJsonBytes(receipt));
     return {

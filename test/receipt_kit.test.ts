@@ -2,6 +2,7 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 
 import {
+  canonicalJsonBytes,
   canonicalJsonString,
   cidV1RawSha256,
   combinedMemo,
@@ -54,6 +55,42 @@ test("canonical: string escaping matches JSON", () => {
     canonicalJsonString({ s: 'quo"te\né' }),
     '{"s":"quo\\"te\\né"}',
   );
+});
+
+// Conformance traps (Circle review F1): implementations in languages whose
+// default sort is by CODE POINT (e.g. Python's sorted()) pass naive suites
+// and silently diverge on supplementary-plane keys. SPEC §3 rule 1 is UTF-16
+// code-unit order — these vectors enforce it.
+test("canonical: F1 vector \u2014 supplementary-plane KEY sorts by UTF-16 units", () => {
+  // U+1F600 = surrogate pair D83D DE00; U+E000 = private-use BMP char.
+  // UTF-16 unit order:  D83D < E000  =>  U+1F600 key sorts FIRST.
+  // Code-point order:   1F600 > E000 =>  U+1F600 would sort SECOND (WRONG --
+  // this is what a plain Python sorted() produces).
+  const out = canonicalJsonString({ "\uE000": 1, "\u{1F600}": 2 });
+  assert.equal(out, '{"\u{1F600}":2,"\uE000":1}');
+});
+
+test("canonical: F1 vector \u2014 U+FFFD vs U+1F600 vs U+E000 full key-sort trap", () => {
+  const out = canonicalJsonString({
+    "\uFFFD": "r",
+    "\u{1F600}": "e",
+    "\uE000": "p",
+  });
+  // UTF-16 units: D83D (U+1F600) < E000 < FFFD
+  assert.equal(out, '{"\u{1F600}":"e","\uE000":"p","\uFFFD":"r"}');
+});
+
+test("canonical: F1 vector — lone surrogate is \\u-escaped; output is valid UTF-8", () => {
+  const out = canonicalJsonString({ s: "\uD800" });
+  assert.equal(out, '{"s":"\\ud800"}'); // escaped, not raw
+  // TextEncoder must not produce replacement garbage from the canonical form:
+  const bytes = canonicalJsonBytes({ s: "\uD800" });
+  const roundTrip = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  assert.equal(roundTrip, '{"s":"\\ud800"}');
+});
+
+test('canonical: F1 vector — "/" is NOT escaped', () => {
+  assert.equal(canonicalJsonString({ url: "a/b" }), '{"url":"a/b"}');
 });
 
 // ---------------------------------------------------------------------- cid
@@ -196,6 +233,46 @@ test("verify: on-Hedera fails when the anchoring tx did not succeed", async () =
   });
   assert.equal(result.ok, false);
   assert.match(result.reason ?? "", /INSUFFICIENT_PAYER_BALANCE/);
+});
+
+test("verify: F3 — accepts a 0x EVM hash and resolves it via contract-results", async () => {
+  const r = demoReceipt();
+  const memo = await memoForReceipt(r);
+  const memoB64 = Buffer.from(memo, "utf8").toString("base64");
+  const hash = "0x" + "ab".repeat(32);
+  const calls: string[] = [];
+  const mockFetch = (async (input: RequestInfo | URL) => {
+    const url = String(input);
+    calls.push(url);
+    if (url.includes("/contracts/results/")) {
+      return new Response(JSON.stringify({ timestamp: "1784969587.166450046" }), {
+        status: 200,
+      });
+    }
+    if (url.includes("/transactions?timestamp=")) {
+      return new Response(
+        JSON.stringify({
+          transactions: [{ memo_base64: memoB64, result: "SUCCESS" }],
+        }),
+        { status: 200 },
+      );
+    }
+    return new Response("{}", { status: 404 });
+  }) as typeof fetch;
+
+  const result = await verifyReceiptOnHedera(r, hash, { fetchImpl: mockFetch });
+  assert.equal(result.ok, true);
+  assert.ok(calls[0]?.includes(`/contracts/results/${hash}`));
+  assert.ok(calls[1]?.includes("/transactions?timestamp=1784969587.166450046"));
+});
+
+test("verify: F3 — unknown 0x hash fails closed", async () => {
+  const mockFetch = (async () => new Response("{}", { status: 404 })) as typeof fetch;
+  const result = await verifyReceiptOnHedera(demoReceipt(), "0x" + "cd".repeat(32), {
+    fetchImpl: mockFetch,
+  });
+  assert.equal(result.ok, false);
+  assert.match(result.reason ?? "", /404/);
 });
 
 // ------------------------------------------------------------------ storage
