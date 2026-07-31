@@ -1,0 +1,47 @@
+{
+  "name": "receipt-kit",
+  "version": "0.1.0",
+  "description": "On-chain-anchored transfer receipts: build a receipt, anchor its content CID in a transaction memo, store the JSON anywhere (pluggable), verify forever. Zero dependencies \u2014 browser and Node.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "SPEC.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test dist/test/",
+    "prepublishOnly": "npm test",
+    "prepare": "tsc"
+  },
+  "keywords": [
+    "receipt",
+    "hedera",
+    "ipfs",
+    "cid",
+    "web3",
+    "payments",
+    "arweave"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Menexus-GmbH/receipt-kit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}
