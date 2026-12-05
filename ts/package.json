@@ -13,7 +13,7 @@
     }
   },
   "files": [
-    "dist",
+    "dist/src",
     "SPEC.md",
     "README.md",
     "LICENSE"
