@@ -16,3 +16,4 @@ export * from "./cid.js";
 export * from "./anchor.js";
 export * from "./verify.js";
 export * from "./storage.js";
+export * from "./car.js";

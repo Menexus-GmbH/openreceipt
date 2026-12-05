@@ -42,7 +42,10 @@
     "url": "https://github.com/Menexus-GmbH/openreceipt"
   },
   "devDependencies": {
+    "@ipld/car": "^6.2.1",
+    "@ipld/dag-cbor": "^11.0.0",
     "@types/node": "^20.11.0",
+    "multiformats": "^14.0.8",
     "typescript": "^5.4.0"
   },
   "publishConfig": {
