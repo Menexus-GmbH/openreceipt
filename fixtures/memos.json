@@ -1,0 +1,65 @@
+{
+  "parse": [
+    {
+      "memo": "bafkreic7oynuoy2lb5i2vgrpbbtidujyhn7d7lrdxmske3sshvpeydbcjq",
+      "cid": "bafkreic7oynuoy2lb5i2vgrpbbtidujyhn7d7lrdxmske3sshvpeydbcjq",
+      "flowId": null
+    },
+    {
+      "memo": "  bafkreic7oynuoy2lb5i2vgrpbbtidujyhn7d7lrdxmske3sshvpeydbcjq  ",
+      "cid": "bafkreic7oynuoy2lb5i2vgrpbbtidujyhn7d7lrdxmske3sshvpeydbcjq",
+      "flowId": null
+    },
+    {
+      "memo": "intent42:bafkreic7oynuoy2lb5i2vgrpbbtidujyhn7d7lrdxmske3sshvpeydbcjq",
+      "cid": "bafkreic7oynuoy2lb5i2vgrpbbtidujyhn7d7lrdxmske3sshvpeydbcjq",
+      "flowId": "intent42"
+    },
+    {
+      "memo": "a:b:bafkreic7oynuoy2lb5i2vgrpbbtidujyhn7d7lrdxmske3sshvpeydbcjq",
+      "cid": "bafkreic7oynuoy2lb5i2vgrpbbtidujyhn7d7lrdxmske3sshvpeydbcjq",
+      "flowId": "a:b"
+    },
+    {
+      "memo": "just a normal memo",
+      "cid": null,
+      "flowId": null
+    },
+    {
+      "memo": "",
+      "cid": null,
+      "flowId": null
+    },
+    {
+      "memo": "a:b:c",
+      "cid": null,
+      "flowId": null
+    },
+    {
+      "memo": ":bafkreic7oynuoy2lb5i2vgrpbbtidujyhn7d7lrdxmske3sshvpeydbcjq",
+      "cid": null,
+      "flowId": null
+    }
+  ],
+  "combined": {
+    "receipt": "full receipt with context",
+    "ok": [
+      {
+        "flowId": "intent42",
+        "memo": "intent42:bafkreic7oynuoy2lb5i2vgrpbbtidujyhn7d7lrdxmske3sshvpeydbcjq"
+      },
+      {
+        "flowId": "p0lCH1BFhCNND85yAgK1",
+        "memo": "p0lCH1BFhCNND85yAgK1:bafkreic7oynuoy2lb5i2vgrpbbtidujyhn7d7lrdxmske3sshvpeydbcjq"
+      },
+      {
+        "flowId": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "memo": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:bafkreic7oynuoy2lb5i2vgrpbbtidujyhn7d7lrdxmske3sshvpeydbcjq"
+      }
+    ],
+    "rejected": [
+      "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "a:b"
+    ]
+  }
+}

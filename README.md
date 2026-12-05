@@ -10,7 +10,19 @@ it goes into the memo of the very transaction it describes — and the JSON is
 only stored **after** that transaction succeeds. A failed payment leaves no
 orphan receipt and costs nothing.
 
-Full protocol: [SPEC.md](./SPEC.md).
+Full protocol: [SPEC.md](./SPEC.md). Code and docs are MIT licensed, copyright Menexus GmbH.
+
+## Packages
+
+| Location | Package | Responsibility |
+|---|---|---|
+| `ts/` | `receipt-kit` (npm) | TypeScript: build, canonicalize, CID, memo anchors, Hedera verification, storage adapters. Zero dependencies. |
+| `dart/openreceipt` | `openreceipt` (pub) | Dart/Flutter: the same build, canonicalize, CID, memo and Hedera verification; network injected. |
+| `fixtures/*.json` | Shared corpus | Canonical JSON, CIDs, receipts and memo cases every implementation must reproduce byte for byte. |
+
+Both packages run the shared corpus directly, so a receipt built on a phone (Dart) and one built on a server
+(TypeScript) get the same CID. A change to `fixtures/` is a protocol change; regenerate it only from the
+TypeScript reference with `node fixtures/generate.mjs` and record it in the [changelog](CHANGELOG.md).
 
 ```
 BUILD receipt ─→ ANCHOR cid in memo ─→ SUBMIT tx ─→ success? ─→ STORE json
@@ -120,7 +132,8 @@ Offline / custom-chain variant: `verifyReceiptAgainstMemo(receipt, memo)`.
 
 ```bash
 npm install
-npm test        # tsc + node --test (18 tests, incl. FIPS sha256 + IPFS CID vectors)
+cd ts && npm ci --ignore-scripts && npm test   # 28 tests incl. the shared corpus
+cd dart/openreceipt && dart pub get && dart test && dart analyze   # 10 tests incl. the shared corpus
 ```
 
 ## License

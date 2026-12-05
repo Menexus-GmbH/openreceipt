@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "name": "empty",
+      "hex": "",
+      "cid": "bafkreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku"
+    },
+    {
+      "name": "abc (FIPS 180 vector)",
+      "hex": "616263",
+      "cid": "bafkreif2pall7dybz7vecqka3zo24irdwabwdi4wc55jznaq75q7eaavvu"
+    },
+    {
+      "name": "hello",
+      "hex": "68656c6c6f",
+      "cid": "bafkreibm6jg3ux5qumhcn2b3flc3tyu6dmlb4xa7u5bf44yegnrjhc4yeq"
+    },
+    {
+      "name": "utf-8 text",
+      "hex": "4772c3bcc39f6520e29c93",
+      "cid": "bafkreiaipq254fvniadukic5my4u4suyz2bylpekxjmobix4d5fuydq73m"
+    }
+  ],
+  "notCids": [
+    "intentabc",
+    "bnotacid",
+    "",
+    "Bafkreihdwdcefgh4dqkjv67uzcmw7ojee6xedzdetojuzjevtenxquvyku"
+  ]
+}

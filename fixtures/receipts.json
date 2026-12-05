@@ -1,0 +1,153 @@
+{
+  "cases": [
+    {
+      "name": "full receipt with context",
+      "input": {
+        "createdAt": "2026-07-31T10:00:00.000Z",
+        "transfer": {
+          "chainKey": "hedera-mainnet",
+          "amount": "10.5",
+          "note": "Invoice #123",
+          "token": {
+            "tokenId": "0.0.456858",
+            "symbol": "USDC",
+            "decimals": 6
+          },
+          "from": {
+            "walletAddress": "0.0.111222",
+            "displayName": "Alice"
+          },
+          "to": {
+            "walletAddress": "0.0.333444",
+            "displayName": "Bob"
+          }
+        },
+        "context": {
+          "intentId": "intentabc",
+          "credits": 1000
+        }
+      },
+      "receipt": {
+        "schema": "transfer_receipt.v1",
+        "createdAt": "2026-07-31T10:00:00.000Z",
+        "transfer": {
+          "chainKey": "hedera-mainnet",
+          "amount": "10.5",
+          "note": "Invoice #123",
+          "token": {
+            "tokenId": "0.0.456858",
+            "symbol": "USDC",
+            "decimals": 6
+          },
+          "from": {
+            "walletAddress": "0.0.111222",
+            "displayName": "Alice"
+          },
+          "to": {
+            "walletAddress": "0.0.333444",
+            "displayName": "Bob"
+          }
+        },
+        "context": {
+          "intentId": "intentabc",
+          "credits": 1000
+        }
+      },
+      "canonical": "{\"context\":{\"credits\":1000,\"intentId\":\"intentabc\"},\"createdAt\":\"2026-07-31T10:00:00.000Z\",\"schema\":\"transfer_receipt.v1\",\"transfer\":{\"amount\":\"10.5\",\"chainKey\":\"hedera-mainnet\",\"from\":{\"displayName\":\"Alice\",\"walletAddress\":\"0.0.111222\"},\"note\":\"Invoice #123\",\"to\":{\"displayName\":\"Bob\",\"walletAddress\":\"0.0.333444\"},\"token\":{\"decimals\":6,\"symbol\":\"USDC\",\"tokenId\":\"0.0.456858\"}}}",
+      "cid": "bafkreic7oynuoy2lb5i2vgrpbbtidujyhn7d7lrdxmske3sshvpeydbcjq"
+    },
+    {
+      "name": "no context, defaults filled",
+      "input": {
+        "createdAt": "2026-07-31T10:00:00.000Z",
+        "transfer": {
+          "chainKey": "hedera-testnet",
+          "amount": "1",
+          "token": {
+            "tokenId": "",
+            "symbol": "HBAR",
+            "decimals": 8
+          },
+          "from": {
+            "walletAddress": "0.0.1"
+          },
+          "to": {
+            "walletAddress": "0.0.2"
+          }
+        }
+      },
+      "receipt": {
+        "schema": "transfer_receipt.v1",
+        "createdAt": "2026-07-31T10:00:00.000Z",
+        "transfer": {
+          "chainKey": "hedera-testnet",
+          "amount": "1",
+          "note": "",
+          "token": {
+            "tokenId": "",
+            "symbol": "HBAR",
+            "decimals": 8
+          },
+          "from": {
+            "walletAddress": "0.0.1",
+            "displayName": ""
+          },
+          "to": {
+            "walletAddress": "0.0.2",
+            "displayName": ""
+          }
+        }
+      },
+      "canonical": "{\"createdAt\":\"2026-07-31T10:00:00.000Z\",\"schema\":\"transfer_receipt.v1\",\"transfer\":{\"amount\":\"1\",\"chainKey\":\"hedera-testnet\",\"from\":{\"displayName\":\"\",\"walletAddress\":\"0.0.1\"},\"note\":\"\",\"to\":{\"displayName\":\"\",\"walletAddress\":\"0.0.2\"},\"token\":{\"decimals\":8,\"symbol\":\"HBAR\",\"tokenId\":\"\"}}}",
+      "cid": "bafkreibm2jpkjqm5y4w3mgfvpgrs4dmbmfen5xcubwpklguxo66hvkqmqy"
+    },
+    {
+      "name": "unicode names and note",
+      "input": {
+        "createdAt": "2026-07-31T10:00:00.000Z",
+        "transfer": {
+          "chainKey": "hedera-mainnet",
+          "amount": "10.5",
+          "note": "Flat 4B — deposit ✓",
+          "token": {
+            "tokenId": "0.0.456858",
+            "symbol": "USDC",
+            "decimals": 6
+          },
+          "from": {
+            "walletAddress": "0.0.111222",
+            "displayName": "राम"
+          },
+          "to": {
+            "walletAddress": "0xabababababababababababababababababababab",
+            "displayName": "Zoë"
+          }
+        }
+      },
+      "receipt": {
+        "schema": "transfer_receipt.v1",
+        "createdAt": "2026-07-31T10:00:00.000Z",
+        "transfer": {
+          "chainKey": "hedera-mainnet",
+          "amount": "10.5",
+          "note": "Flat 4B — deposit ✓",
+          "token": {
+            "tokenId": "0.0.456858",
+            "symbol": "USDC",
+            "decimals": 6
+          },
+          "from": {
+            "walletAddress": "0.0.111222",
+            "displayName": "राम"
+          },
+          "to": {
+            "walletAddress": "0xabababababababababababababababababababab",
+            "displayName": "Zoë"
+          }
+        }
+      },
+      "canonical": "{\"createdAt\":\"2026-07-31T10:00:00.000Z\",\"schema\":\"transfer_receipt.v1\",\"transfer\":{\"amount\":\"10.5\",\"chainKey\":\"hedera-mainnet\",\"from\":{\"displayName\":\"राम\",\"walletAddress\":\"0.0.111222\"},\"note\":\"Flat 4B — deposit ✓\",\"to\":{\"displayName\":\"Zoë\",\"walletAddress\":\"0xabababababababababababababababababababab\"},\"token\":{\"decimals\":6,\"symbol\":\"USDC\",\"tokenId\":\"0.0.456858\"}}}",
+      "cid": "bafkreichm6gc2ftvf5ktyi56ehgmveo5bjosqjzt4urbygfmmpx3fwdgk4"
+    }
+  ]
+}

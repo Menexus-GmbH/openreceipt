@@ -1,0 +1,109 @@
+{
+  "valid": [
+    {
+      "name": "sorted keys, no whitespace",
+      "input": {
+        "b": 1,
+        "a": {
+          "d": true,
+          "c": "x"
+        }
+      },
+      "canonical": "{\"a\":{\"c\":\"x\",\"d\":true},\"b\":1}"
+    },
+    {
+      "name": "insertion order ignored",
+      "input": {
+        "z": {
+          "a": 2,
+          "b": 1
+        },
+        "y": 2,
+        "x": 1
+      },
+      "canonical": "{\"x\":1,\"y\":2,\"z\":{\"a\":2,\"b\":1}}"
+    },
+    {
+      "name": "string escaping",
+      "input": {
+        "s": "quo\"te\né\\\t\b\f\r\u0001\u001f"
+      },
+      "canonical": "{\"s\":\"quo\\\"te\\né\\\\\\t\\b\\f\\r\\u0001\\u001f\"}"
+    },
+    {
+      "name": "slash not escaped",
+      "input": {
+        "url": "a/b"
+      },
+      "canonical": "{\"url\":\"a/b\"}"
+    },
+    {
+      "name": "supplementary-plane key sorts by UTF-16 units",
+      "input": {
+        "": 1,
+        "😀": 2
+      },
+      "canonical": "{\"😀\":2,\"\":1}"
+    },
+    {
+      "name": "U+FFFD vs U+1F600 vs U+E000",
+      "input": {
+        "�": "r",
+        "😀": "e",
+        "": "p"
+      },
+      "canonical": "{\"😀\":\"e\",\"\":\"p\",\"�\":\"r\"}"
+    },
+    {
+      "name": "lone surrogate escaped",
+      "input": {
+        "s": "\ud800"
+      },
+      "canonical": "{\"s\":\"\\ud800\"}"
+    },
+    {
+      "name": "nested arrays and null",
+      "input": {
+        "a": [
+          1,
+          null,
+          false,
+          "x",
+          [],
+          {}
+        ],
+        "b": null
+      },
+      "canonical": "{\"a\":[1,null,false,\"x\",[],{}],\"b\":null}"
+    },
+    {
+      "name": "negative and max safe integers",
+      "input": {
+        "n": -42,
+        "m": 9007199254740991
+      },
+      "canonical": "{\"m\":9007199254740991,\"n\":-42}"
+    },
+    {
+      "name": "non-ASCII text",
+      "input": {
+        "name": "काठमाडौं — Zürich ✓"
+      },
+      "canonical": "{\"name\":\"काठमाडौं — Zürich ✓\"}"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "float rejected (amounts are strings)",
+      "input": {
+        "amount": 10.5
+      }
+    },
+    {
+      "name": "unsafe integer rejected",
+      "input": {
+        "n": 9007199254740992
+      }
+    }
+  ]
+}

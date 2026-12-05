@@ -1,7 +1,7 @@
 {
   "name": "receipt-kit",
   "version": "0.1.1",
-  "description": "On-chain-anchored transfer receipts: build a receipt, anchor its content CID in a transaction memo, store the JSON anywhere (pluggable), verify forever. Zero dependencies \u2014 browser and Node.",
+  "description": "On-chain-anchored transfer receipts: build a receipt, anchor its content CID in a transaction memo, store the JSON anywhere (pluggable), verify forever. Zero dependencies — browser and Node.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/src/index.js",
@@ -25,7 +25,8 @@
     "build": "tsc",
     "test": "tsc && node --test dist/test/",
     "prepublishOnly": "npm test",
-    "prepare": "tsc"
+    "prepare": "tsc",
+    "prepack": "cp ../SPEC.md SPEC.md"
   },
   "keywords": [
     "receipt",
