@@ -12,6 +12,7 @@
 - Shared conformance corpus (`fixtures/`): canonical JSON (including the UTF-16 key-order and lone-surrogate traps), CIDs (FIPS 180 and kubo vectors), receipts and memo anchors. Generated from the TypeScript reference.
 - Dart package `openreceipt`: canonical JSON, CIDv1(raw, sha2-256), `makeReceipt`, memo anchors and Hedera mirror verification with an injected HTTP getter. Passes the whole corpus.
 - TypeScript test that runs the shared corpus.
+- `receiptArchive`: packs many receipts into one CARv1 (each at its own anchor CID, a dag-cbor root linking all) for pinning services that limit file count. Checked against `@ipld/car` and `@ipld/dag-cbor` (test-only dependencies).
 
 No protocol change: every existing receipt keeps its CID.
 
