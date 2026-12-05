@@ -1,6 +1,6 @@
 {
-  "name": "receipt-kit",
-  "version": "0.1.1",
+  "name": "@menexus-gmbh/openreceipt",
+  "version": "0.2.0",
   "description": "On-chain-anchored transfer receipts: build a receipt, anchor its content CID in a transaction memo, store the JSON anywhere (pluggable), verify forever. Zero dependencies — browser and Node.",
   "license": "MIT",
   "type": "module",
@@ -39,10 +39,13 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/Menexus-GmbH/receipt-kit"
+    "url": "https://github.com/Menexus-GmbH/openreceipt"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
     "typescript": "^5.4.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

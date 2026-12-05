@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 ### Changed
 
+- Renamed to OpenReceipt: npm `@menexus-gmbh/openreceipt` (was `receipt-kit`), Dart `openreceipt`, repository `Menexus-GmbH/openreceipt`. Imports change from `receipt-kit` to `@menexus-gmbh/openreceipt`; the API and every CID are unchanged.
 - Repository layout follows OpenQR: TypeScript moved to `ts/` (code unchanged), shared corpus in `fixtures/`, Dart in `dart/openreceipt`.
 
 ### Added

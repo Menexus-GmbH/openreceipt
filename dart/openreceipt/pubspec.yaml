@@ -1,6 +1,6 @@
 name: openreceipt
 description: On-chain-anchored receipts. Build a receipt, anchor its IPFS CID in the transaction memo, store it anywhere, verify it forever.
-version: 0.1.1
+version: 0.2.0
 publish_to: none
 environment:
   sdk: '>=3.8.0 <4.0.0'

@@ -1,5 +1,5 @@
 /**
- * receipt-kit — on-chain-anchored transfer receipts.
+ * OpenReceipt — on-chain-anchored transfer receipts.
  *
  * Flow (SPEC.md):
  *   1. Build the receipt (makeReceipt) BEFORE submitting the transaction.

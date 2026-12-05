@@ -1,4 +1,4 @@
-# receipt-kit
+# OpenReceipt
 
 **On-chain-anchored transfer receipts.** Build a receipt, anchor its content
 CID in the transaction memo, store the JSON anywhere (or nowhere), verify it
@@ -16,7 +16,7 @@ Full protocol: [SPEC.md](./SPEC.md). Code and docs are MIT licensed, copyright M
 
 | Location | Package | Responsibility |
 |---|---|---|
-| `ts/` | `receipt-kit` (npm) | TypeScript: build, canonicalize, CID, memo anchors, Hedera verification, storage adapters. Zero dependencies. |
+| `ts/` | `@menexus-gmbh/openreceipt` (npm) | TypeScript: build, canonicalize, CID, memo anchors, Hedera verification, storage adapters. Zero dependencies. |
 | `dart/openreceipt` | `openreceipt` (pub) | Dart/Flutter: the same build, canonicalize, CID, memo and Hedera verification; network injected. |
 | `fixtures/*.json` | Shared corpus | Canonical JSON, CIDs, receipts and memo cases every implementation must reproduce byte for byte. |
 
@@ -32,7 +32,7 @@ BUILD receipt ─→ ANCHOR cid in memo ─→ SUBMIT tx ─→ success? ─→ 
 ## Install
 
 ```bash
-npm install receipt-kit
+npm install @menexus-gmbh/openreceipt
 ```
 
 Zero runtime dependencies — uses the platform's WebCrypto and `fetch`.
@@ -42,7 +42,7 @@ Zero runtime dependencies — uses the platform's WebCrypto and `fetch`.
 ### 1. Build + anchor (before paying)
 
 ```ts
-import { makeReceipt, memoForReceipt, combinedMemo } from "receipt-kit";
+import { makeReceipt, memoForReceipt, combinedMemo } from "@menexus-gmbh/openreceipt";
 
 const receipt = makeReceipt({
   createdAt: new Date().toISOString(),
@@ -68,7 +68,7 @@ const memo2 = await combinedMemo("intent-123", receipt); // "intent-123:bafkrei�
 ### 2. Store (only after the tx succeeded)
 
 ```ts
-import { SelfHostedStorage, PinataStorage, InMemoryStorage } from "receipt-kit";
+import { SelfHostedStorage, PinataStorage, InMemoryStorage } from "@menexus-gmbh/openreceipt";
 
 // Tier 1 — your own backend (PUT/GET {base}/{cid}):
 const storage = new SelfHostedStorage("https://api.example.com/receipts", {
@@ -87,7 +87,7 @@ share). It stays verifiable forever either way.
 ### 3. Verify (anyone, anytime)
 
 ```ts
-import { verifyReceiptOnHedera } from "receipt-kit";
+import { verifyReceiptOnHedera } from "@menexus-gmbh/openreceipt";
 
 const result = await verifyReceiptOnHedera(receipt, "0.0.111222-1784969575-699000173");
 // { ok: true, computedCid, anchoredCid, transactionResult: "SUCCESS", … }
