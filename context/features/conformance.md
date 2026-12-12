@@ -9,6 +9,8 @@ The TypeScript reference generates four JSON files. Both `ts/test/fixtures.test.
 | `fixtures/receipts.json` | Input to defaulted receipt, canonical string and CID |
 | `fixtures/memos.json` | Parsed CID and flow ID, accepted and refused combinations using a named receipt case |
 
+For a quick check use the [focused commands](../setup-and-commands.md#focused-fixture-checks). Trace the case named `full receipt with context` from `receipts.json` to `memos.json` via `combined.receipt`. Dart’s test helper maps nested input to named arguments and also hashes the stored JSON directly.
+
 If one language fails, isolate the earliest differing stage. Check test input mapping, Unicode handling and byte lengths. If both fail, inspect fixture edits and build freshness before assuming the expected output is wrong.
 
 ## Intentional protocol changes only

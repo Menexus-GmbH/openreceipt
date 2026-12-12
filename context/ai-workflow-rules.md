@@ -16,4 +16,4 @@
 
 - For implementation changes run the relevant [package gates](setup-and-commands.md), both for shared behavior. Report failures and skipped checks explicitly.
 - Review generated output, lockfiles, public exports and any fixture diff. State whether existing CIDs remain compatible.
-- For documentation check links, paths, command working directories, manifest scripts and sensitive strings. Update dated findings when resolving a discrepancy.
+- For documentation check links, paths, command working directories, manifest scripts and sensitive strings. Keep current discrepancies in the [tracker](progress-tracker.md) and dated reviews as snapshots. Link new feature guides from the [index](README.md).

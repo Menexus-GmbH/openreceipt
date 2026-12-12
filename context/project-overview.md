@@ -9,4 +9,6 @@ OpenReceipt is an MIT-licensed pair of libraries for payment integrations. A wal
 
 The [specification](../SPEC.md) is draft v1. The [changelog](../CHANGELOG.md) records the package rename and preservation of existing CIDs. Package versions and schema versions evolve separately. Dart publishing is disabled in `dart/openreceipt/pubspec.yaml`. Registry availability is unverified.
 
+For a local integration use the npm ESM entry `@menexus-gmbh/openreceipt` after building, or point a Dart path dependency at `dart/openreceipt` and import `package:openreceipt/openreceipt.dart`. See the [package setup](setup-and-commands.md).
+
 The integrating application owns the wallet, transaction submission, confirmation, receipt delivery and any UI. Keep an independent way to find the transaction. The libraries take its ID as input and provide no reverse index from CID. A public hash alone cannot recover lost JSON.

@@ -4,7 +4,7 @@ Run each line from the repository root in a POSIX shell. Parentheses keep direct
 
 ## TypeScript
 
-`ts/package.json` declares Node ≥18. Use a runtime with global WebCrypto, fetch, atob and text encoders. Check global crypto availability if hashing fails on an older Node installation. npm installs the locked dev tools from `ts/package-lock.json`.
+`ts/package.json` declares Node ≥18. Use a runtime with global WebCrypto, fetch, atob and text encoders. Check `node --version`, `npm --version` and `dart --version` for the packages you plan to run. The [review](REVIEW-2026-12-12.md) records tested versions. npm installs the locked dev tools from `ts/package-lock.json`.
 
 ```sh
 (cd ts && npm ci --ignore-scripts && npm test)
@@ -23,10 +23,19 @@ The compiler emits JS and declarations for source and tests. The npm entry targe
 The package declares SDK ≥3.8.0 and <4.0.0. Use ≥3.13.0 and <4.0.0 for the current lockfile. The only direct runtime package is crypto. Development uses test and lints.
 
 ```sh
-(cd dart/openreceipt && dart pub get && dart test && dart analyze)
+(cd dart/openreceipt && dart pub get --enforce-lockfile && dart test && dart analyze)
 ```
 
-Run from the package directory as shown because fixture paths depend on it. There is no separate Dart build gate. Review any lockfile changes before including them.
+Run from the package directory as shown because fixture paths depend on it. There is no separate Dart build gate. If the locked graph fails to resolve, check the SDK version and dependency access before updating the lockfile. With all dependencies cached, add `--offline` to `dart pub get`.
+
+## Focused fixture checks
+
+After installing dependencies, run either command from the root. Rebuild TypeScript first so the test reads current code. Neither command regenerates expectations.
+
+```sh
+(cd ts && npm run build && node --test dist/test/fixtures.test.js)
+(cd dart/openreceipt && dart test test/fixtures_test.dart)
+```
 
 ## Configuration and release
 

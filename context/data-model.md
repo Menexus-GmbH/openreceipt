@@ -13,6 +13,8 @@ Read `ts/src/receipt.ts:57` and `dart/openreceipt/lib/src/receipt.dart:16` along
 | `transfer.from`, `transfer.to` | Each has a required string `walletAddress` and a `displayName` defaulting to the empty string |
 | `context` | Optional object with string keys and string, safe integer or boolean values. An empty object hashes differently from omission. |
 
+These are portable inputs. The serializers enforce integer bounds when hashing. Neither verifier validates the receipt schema. The caller supplies `createdAt` in both packages despite the “set by builder” comment in SPEC §8.
+
 SPEC §8 mentions an optional `transfer.txId` with an empty default. Neither builder emits this field. Adding it after anchoring breaks verification.
 
 ## Entry points
@@ -24,7 +26,7 @@ Import through `ts/src/index.ts` or `dart/openreceipt/lib/openreceipt.dart` when
 | Build | `makeReceipt` → typed Receipt in TypeScript, JSON map in Dart |
 | Serialize | `canonicalJsonString` → text, `canonicalJsonBytes` → UTF-8 |
 | Hash | `cidV1RawSha256` takes bytes, `receiptCid` takes a receipt. Both return CID text. |
-| Inspect | `decodeCidV1` → binary CID or exception, `looksLikeCid` → boolean |
+| Inspect | `decodeCidV1` → binary raw SHA-256 CID or exception, `looksLikeCid` → boolean |
 | Anchor | `memoForReceipt(receipt)` or `combinedMemo(flowId, receipt)` → text, `parseAnchor(memo)` → ParsedAnchor |
 | Check | `verifyReceiptAgainstMemo` → VerifyResult, `verifyReceiptOnHedera` → MirrorVerifyResult in TypeScript or VerifyResult in Dart |
 | TypeScript extras | [ReceiptStorage](features/storage.md) adapters and [receiptArchive](features/archives.md) |
