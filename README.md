@@ -1,5 +1,7 @@
 # OpenReceipt
 
+Agents should read the [context guide](context/README.md) before making changes.
+
 **On-chain-anchored transfer receipts.** Build a receipt, anchor its content
 CID in the transaction memo, store the JSON anywhere (or nowhere), verify it
 forever — with **zero dependencies**, in any browser or Node ≥18.
